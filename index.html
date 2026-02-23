@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#003399">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <title>KEDS Work App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .animate-fadeIn { animation: fadeIn 0.3s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    .animate-slideUp { animation: slideUp 0.4s ease-out; }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .animate-slideInLeft { animation: slideInLeft 0.3s ease-out; }
+    @keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 0px; }
+    
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Rregulla responsive për ekrane të vegjël */
+    html, body { 
+      max-width: 100vw; 
+      overflow-x: hidden; 
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Përmirësimi i scrolling në tabela në mobile */
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    @page { 
+      size: A4 portrait; 
+      margin: 0; /* Heqim margjinat e browserit për printim direkt */
+    }
+
+    @media print {
+      /* Fsheh gjithçka përveç print-area kur është në PRINT_MODE */
+      body.PRINT_MODE > :not(#root) { display: none !important; }
+      #root > :not(main) { display: none !important; }
+      main > :not(.print-container) { display: none !important; }
+      
+      .no-print { display: none !important; }
+      
+      body.PRINT_MODE #print-area { 
+        position: absolute; 
+        left: 0; 
+        top: 0; 
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 15mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        visibility: visible !important;
+      }
+      
+      /* Sigurohemi që ngjyrat të printohen */
+      * { 
+        -webkit-print-color-adjust: exact !important; 
+        print-color-adjust: exact !important;
+        transform: none !important; 
+        transition: none !important; 
+      }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "papaparse": "https://esm.sh/papaparse@^5.5.3",
+    "dexie": "https://esm.sh/dexie@^4.2.1",
+    "dexie-react-hooks": "https://esm.sh/dexie-react-hooks@^4.2.0",
+    "chart.js": "https://esm.sh/chart.js@^4.4.1",
+    "react-chartjs-2": "https://esm.sh/react-chartjs-2@^5.2.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "pdfmake/build/pdfmake": "https://esm.sh/pdfmake@^0.2.10/build/pdfmake.js",
+    "pdfmake/build/vfs_fonts": "https://esm.sh/pdfmake@^0.2.10/build/vfs_fonts.js",
+    "pdfmake/": "https://esm.sh/pdfmake@^0.3.2/",
+    "xlsx": "https://esm.sh/xlsx@^0.18.5",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.93.3",
+    "lucide-react-native": "https://esm.sh/lucide-react-native@^0.563.0",
+    "expo-status-bar": "https://esm.sh/expo-status-bar@^3.0.9",
+    "react-native": "https://esm.sh/react-native@^0.83.1",
+    "expo-router": "https://esm.sh/expo-router@^6.0.22",
+    "expo-sharing": "https://esm.sh/expo-sharing@^14.0.8",
+    "expo-file-system": "https://esm.sh/expo-file-system@^19.0.21",
+    "expo-secure-store": "https://esm.sh/expo-secure-store@^15.0.8",
+    "react-native-url-polyfill/": "https://esm.sh/react-native-url-polyfill@^3.0.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-50 text-gray-900 selection:bg-blue-100 selection:text-blue-900">
+  <div id="root"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => console.log('SW registered'))
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

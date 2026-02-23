@@ -1,0 +1,50 @@
+
+{
+  "expo": {
+    "name": "KEDS Mobile",
+    "slug": "keds-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#003399"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.individual.kedsmobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "KEDS Mobile kërkon qasje në kamerë për të fotografuar njehsorët ose raportet e terrenit.",
+        "NSLocationWhenInUseUsageDescription": "KEDS Mobile kërkon qasje në lokacion për të regjistruar koordinatat e aktiviteteve."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#003399"
+      },
+      "package": "com.individual.kedsmobile",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}
